@@ -3,7 +3,7 @@
 export const CONFIG = {
   PLATFORM_NAME: "Comet",
   APP_URL: "https://comet.com.br",
-  API_BASE_URL: "https://f2o0nv4wo0.execute-api.us-east-1.amazonaws.com/v1/admins/",
+  API_BASE_URL: "https://zl0nkvorv5.execute-api.us-east-1.amazonaws.com/v1/admins/",
   PRIMARY_COLOR: "#2878f0",
   DARK_MODE_PRIMARY_COLOR: "#2878f0",
 } as const;
