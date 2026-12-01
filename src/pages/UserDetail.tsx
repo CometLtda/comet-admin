@@ -12,12 +12,11 @@ import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { ArrowLeft, MessageCircle, Percent, User, Wallet } from "lucide-react";
 import { apiService } from "@/services/api";
+import { formatCurrency, formatDateTime } from "@/lib/format";
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
+import { PixAndLabels } from "@/components/users/PixAndLabels";
+import { AccessAccount } from "@/components/users/AccessAccount";
 import toast from "react-hot-toast";
-
-const formatCurrency = (value: number) => new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(value);
-const formatDateTime = (value: string | null) =>
-  value ? new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeStyle: "short" }).format(new Date(value)) : "—";
 
 const onlyDigits = (value: string | null | undefined) => (value ?? "").replace(/\D/g, "");
 
@@ -113,6 +112,7 @@ const UserDetail = () => {
                 )}
                 <Button variant="outline" onClick={() => setBalanceOpen(true)}><Wallet className="mr-2 h-4 w-4" />Saldo</Button>
                 <Button variant="outline" onClick={openMarkup}><Percent className="mr-2 h-4 w-4" />Taxa</Button>
+                <AccessAccount key={user.publicId} userPublicId={user.publicId} name={user.name} email={user.email} />
               </div>
             </div>
 
@@ -149,6 +149,8 @@ const UserDetail = () => {
                 </CardContent>
               </Card>
             </div>
+
+            <PixAndLabels key={user.publicId} userPublicId={user.publicId} />
           </>
         )}
 

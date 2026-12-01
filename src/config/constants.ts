@@ -2,7 +2,8 @@
 // These would normally come from environment variables
 export const CONFIG = {
   PLATFORM_NAME: "Comet",
-  API_BASE_URL: "https://infra.comet.com.br/admins/",
+  APP_URL: "https://comet.com.br",
+  API_BASE_URL: "https://f2o0nv4wo0.execute-api.us-east-1.amazonaws.com/v1/admins/",
   PRIMARY_COLOR: "#2878f0",
   DARK_MODE_PRIMARY_COLOR: "#2878f0",
 } as const;
@@ -73,7 +74,43 @@ export const TRANSACTION_STATUS: { [key: number]: string } = {
   7: "Cancelada",
   8: "Chargeback",
   9: "Analisando",
-  10: "Pendente de Revisão"
+  10: "Pendente de Revisão",
+  11: "Med"
+};
+
+// Enums below mirror comet-frontend (lib/types.ts, lib/carriers.ts and the Financeiro page).
+export const SHIPMENT_STATUS: Record<number, string> = {
+  0: "Criado",
+  1: "Endereço validado",
+  2: "Cotado",
+  3: "Pré-postado",
+  4: "Etiqueta gerada",
+  5: "Postado",
+  6: "Entregue",
+  7: "Cancelado",
+  8: "Em trânsito",
+  9: "Saiu para entrega",
+  10: "Devolvido",
+  11: "Bloqueado"
+};
+
+export const CARRIERS: Record<number, string> = {
+  0: "Correios",
+  1: "Jadlog",
+  2: "Azul Cargo",
+  3: "Total Express",
+  4: "Loggi"
+};
+
+export const PAYMENT_METHOD: Record<number, string> = {
+  1: "Pix",
+  2: "Cartão de crédito",
+  3: "Boleto"
+};
+
+export const TRANSACTION_DIRECTION: Record<number, string> = {
+  0: "Entrada",
+  1: "Saída"
 };
 
 // Withdraw status enum (corrected)

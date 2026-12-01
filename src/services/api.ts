@@ -92,6 +92,53 @@ export interface AdminUserDetail {
   referredByEmail: string | null;
 }
 
+export interface PageInfo {
+  totalCount: number;
+  page: number;
+  pageSize: number;
+  totalPages: number;
+}
+
+export interface PixTransactionItem {
+  publicId: string;
+  amount: number;
+  payment: number;
+  status: number;
+  direction: number;
+  description: string | null;
+  generatedAt: string;
+  pixQRCode: string | null;
+  paymentLink: string | null;
+}
+
+export interface ShipmentLabelItem {
+  shipmentPublicId: string;
+  carrier: number;
+  status: number;
+  trackingCode: string | null;
+  price: number;
+  label: {
+    publicId: string;
+    receiptId: string;
+    fileName: string;
+    s3Url: string | null;
+    generatedAt: string;
+  } | null;
+}
+
+export interface UserPixAndLabelsResponse {
+  pix: PageInfo & { transactions: PixTransactionItem[] };
+  labels: PageInfo & { labels: ShipmentLabelItem[] };
+}
+
+export interface UserAccessTokenResponse {
+  publicId: string;
+  name: string;
+  email: string;
+  token: string;
+  expiresInSeconds: number;
+}
+
 export interface BalanceInjectionResponse { publicId: string; amount: number }
 export interface MarkupResponse { publicId: string; customQuoteMarkupPercentage: number }
 
@@ -422,6 +469,14 @@ class ApiService {
 
   async getUser(userPublicId: string): Promise<AdminUserDetail> {
     return this.request<AdminUserDetail>(`${API_ENDPOINTS.USERS}/${userPublicId}`, {}, true);
+  }
+
+  async getUserPixAndLabels(userPublicId: string, pixPage: number = 1, labelsPage: number = 1, pageSize: number = 20): Promise<UserPixAndLabelsResponse> {
+    return this.request<UserPixAndLabelsResponse>(`${API_ENDPOINTS.USERS}/${userPublicId}/pix-and-labels?pixPage=${pixPage}&labelsPage=${labelsPage}&pageSize=${pageSize}`, {}, true);
+  }
+
+  async createUserAccessToken(userPublicId: string): Promise<UserAccessTokenResponse> {
+    return this.request<UserAccessTokenResponse>(`${API_ENDPOINTS.USERS}/${userPublicId}/access-token`, { method: "POST" }, true);
   }
 
   async injectBalance(userPublicId: string, amount: number, description: string): Promise<BalanceInjectionResponse> {
