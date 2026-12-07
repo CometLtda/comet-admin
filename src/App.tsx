@@ -10,6 +10,8 @@ const Login = lazy(() => import("./pages/Login"));
 const Dashboard = lazy(() => import("./pages/Dashboard"));
 const Ranking = lazy(() => import("./pages/TopSellers"));
 const Signups = lazy(() => import("./pages/Signups"));
+const Labels = lazy(() => import("./pages/Labels"));
+const Payments = lazy(() => import("./pages/Payments"));
 const UserDetail = lazy(() => import("./pages/UserDetail"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
@@ -58,6 +60,8 @@ const App = () => (
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/ranking" element={<Ranking />} />
             <Route path="/cadastros" element={<Signups />} />
+            <Route path="/etiquetas" element={<Labels />} />
+            <Route path="/pagamentos" element={<Payments />} />
             <Route path="/usuarios/:userId" element={<UserDetail />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

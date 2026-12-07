@@ -102,6 +102,12 @@ export const CARRIERS: Record<number, string> = {
   4: "Loggi"
 };
 
+// Gateways of Comet payments (Admins/payments). The list received was cut after PushInPay; others render as "Gateway N".
+export const COMET_GATEWAYS: Record<number, string> = {
+  0: "Woovi",
+  1: "PushInPay"
+};
+
 export const PAYMENT_METHOD: Record<number, string> = {
   1: "Pix",
   2: "Cartão de crédito",

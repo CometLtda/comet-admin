@@ -139,6 +139,50 @@ export interface UserAccessTokenResponse {
   expiresInSeconds: number;
 }
 
+export interface AdminLabelItem {
+  userPublicId: string;
+  userName: string | null;
+  userEmail: string | null;
+  shipmentPublicId: string;
+  carrier: number | null;
+  status: number | null;
+  trackingCode: string | null;
+  price: number | null;
+  label: {
+    publicId: string;
+    receiptId: string | null;
+    fileName: string | null;
+    s3Url: string | null;
+    generatedAt: string | null;
+  } | null;
+}
+
+export interface AdminLabelsResponse extends PageInfo {
+  labels: AdminLabelItem[];
+}
+
+export interface AdminPaymentItem {
+  userPublicId: string;
+  userName: string | null;
+  userEmail: string | null;
+  gateway: number | null;
+  transaction: {
+    publicId: string;
+    amount: number | null;
+    payment: number | null;
+    status: number | null;
+    direction: number | null;
+    description: string | null;
+    generatedAt: string | null;
+    pixQRCode: string | null;
+    paymentLink: string | null;
+  };
+}
+
+export interface AdminPaymentsResponse extends PageInfo {
+  payments: AdminPaymentItem[];
+}
+
 export interface BalanceInjectionResponse { publicId: string; amount: number }
 export interface MarkupResponse { publicId: string; customQuoteMarkupPercentage: number }
 
@@ -473,6 +517,14 @@ class ApiService {
 
   async getUserPixAndLabels(userPublicId: string, pixPage: number = 1, labelsPage: number = 1, pageSize: number = 20): Promise<UserPixAndLabelsResponse> {
     return this.request<UserPixAndLabelsResponse>(`${API_ENDPOINTS.USERS}/${userPublicId}/pix-and-labels?pixPage=${pixPage}&labelsPage=${labelsPage}&pageSize=${pageSize}`, {}, true);
+  }
+
+  async getAdminLabels(page: number = 1, pageSize: number = 20): Promise<AdminLabelsResponse> {
+    return this.request<AdminLabelsResponse>(`labels?page=${page}&pageSize=${pageSize}`, {}, true);
+  }
+
+  async getAdminPayments(page: number = 1, pageSize: number = 20): Promise<AdminPaymentsResponse> {
+    return this.request<AdminPaymentsResponse>(`payments?page=${page}&pageSize=${pageSize}`, {}, true);
   }
 
   async createUserAccessToken(userPublicId: string): Promise<UserAccessTokenResponse> {

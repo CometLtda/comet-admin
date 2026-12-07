@@ -1,4 +1,4 @@
-import { Trophy, Home, Sun, Moon, LogOut, UserPlus } from "lucide-react";
+import { Trophy, Home, Sun, Moon, LogOut, UserPlus, Tag, CreditCard } from "lucide-react";
 import { NavLink, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { CONFIG } from "@/config/constants";
@@ -22,6 +22,8 @@ const menuItems = [
   { title: "Dashboard", url: "/dashboard", icon: Home },
   { title: "Ranking", url: "/ranking", icon: Trophy },
   { title: "Cadastros", url: "/cadastros", icon: UserPlus },
+  { title: "Etiquetas", url: "/etiquetas", icon: Tag },
+  { title: "Pagamentos", url: "/pagamentos", icon: CreditCard },
 ];
 
 export function AppSidebar() {
